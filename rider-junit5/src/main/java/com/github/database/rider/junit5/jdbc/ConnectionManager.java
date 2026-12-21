@@ -9,6 +9,8 @@ import com.github.database.rider.junit5.integration.Micronaut;
 import com.github.database.rider.junit5.integration.Spring;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.platform.commons.util.AnnotationUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.sql.DataSource;
 import java.lang.reflect.Field;
@@ -21,6 +23,8 @@ import java.util.Optional;
 import static com.github.database.rider.junit5.util.Constants.EMPTY_STRING;
 
 public final class ConnectionManager {
+
+    private static final Logger LOG = LoggerFactory.getLogger(ConnectionManager.class);
 
     public static ConnectionHolder getTestConnection(ExtensionContext extensionContext, String executorId) {
         if (Spring.isEnabled(extensionContext)) {
@@ -66,7 +70,8 @@ public final class ConnectionManager {
                 return new ConnectionHolderImpl(dataSource.getConnection());
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Could not get connection from DataSource.");
+            LOG.error("Could not get connection from DataSource.", e);
+            throw new RuntimeException("Could not get connection from DataSource.", e);
         }
     }
 
